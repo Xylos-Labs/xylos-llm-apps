@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xylos-llm-apps"
+version = "0.1.0"
+description = "Curated local-first LLM apps that run free with Ollama"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+[tool.setuptools.packages.find]
+include = ["xylos_llm*"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "streamlit==1.40.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "apps"]
+pythonpath = ["."]
