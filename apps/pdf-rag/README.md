@@ -13,6 +13,10 @@ streamlit run app.py
 
 ## Notes
 
+Expand **Retrieved passages** under the answer to see the exact chunks
+sent to Ollama. Compare the answer with those excerpts when you need to
+verify a detail.
+
 PDF text extraction is intentionally simple and works best with
 text-based PDFs. You can also paste text directly instead of uploading
 a file.
