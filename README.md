@@ -1,5 +1,11 @@
 # xylos-llm-apps
 
+[![CI](https://github.com/Xylos-Labs/xylos-llm-apps/actions/workflows/ci.yml/badge.svg)](https://github.com/Xylos-Labs/xylos-llm-apps/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/Xylos-Labs/xylos-llm-apps?style=flat)](https://github.com/Xylos-Labs/xylos-llm-apps/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Xylos-Labs/xylos-llm-apps?style=flat)](https://github.com/Xylos-Labs/xylos-llm-apps/network/members)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+
 A curated collection of small, **local-first** LLM apps that run free with
 [Ollama](https://ollama.com). No paid API key is needed for the default
 path of any app.
@@ -61,6 +67,14 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: one app
 per idea, Ollama-first, pinned requirements, a per-app README with run
 steps, a `.env.example`, and a smoke test that passes without a model
 running. PRs that add a paid-key-only app will not be accepted.
+
+## Contributors
+
+Thanks to everyone who has contributed!
+
+[![Contributors](https://contrib.rocks/image?repo=Xylos-Labs/xylos-llm-apps)](https://github.com/Xylos-Labs/xylos-llm-apps/graphs/contributors)
+
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
