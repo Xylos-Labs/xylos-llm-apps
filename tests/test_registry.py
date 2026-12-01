@@ -5,10 +5,10 @@ No Ollama server is needed for any test here.
 """
 
 import ast
-from collections import Counter
 import importlib.util
 import json
 import os
+from collections import Counter
 from pathlib import Path
 
 import pytest
