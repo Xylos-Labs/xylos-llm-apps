@@ -10,6 +10,8 @@ import json
 import os
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
@@ -52,6 +54,30 @@ def test_registry_matches_folders_on_disk():
     assert listed == on_disk, (
         "registry out of sync with disk. Listed but missing: %s. "
         "On disk but unlisted: %s." % (listed - on_disk, on_disk - listed)
+    )
+
+
+def test_readme_table_matches_registry():
+    readme = (Path(ROOT) / "README.md").read_text(encoding="utf-8")
+    _, header, apps_section = readme.partition("\n## Apps\n")
+    assert header, "README is missing the Apps section"
+    table = apps_section.split("\n## ", 1)[0]
+    rows = [line.split("|")[1:-1] for line in table.splitlines() if line.startswith("|")]
+    assert len(rows) >= 2, "README Apps section is missing its table"
+    assert [cell.strip() for cell in rows[0]][:3] == ["App", "What it does", "Folder"]
+
+    actual = Counter()
+    for row in rows[2:]:
+        assert len(row) == len(rows[0]), "unexpected README app row: %s" % row
+        name, folder = row[0].strip(), row[2].strip().strip("`")
+        actual[name, folder] += 1
+
+    expected = Counter((app["name"], app["folder"]) for app in load_registry()["apps"])
+    missing = list((expected - actual).elements())
+    unexpected = list((actual - expected).elements())
+    assert actual == expected, (
+        "README Apps table is out of sync with apps.json. "
+        "Missing: %s. Unexpected: %s." % (missing, unexpected)
     )
 
 
