@@ -63,6 +63,14 @@ per idea, Ollama-first, pinned requirements, a per-app README with run
 steps, a `.env.example`, and a smoke test that passes without a model
 running. PRs that add a paid-key-only app will not be accepted.
 
+## Contributors
+
+Thanks to everyone who has contributed!
+
+[![Contributors](https://contrib.rocks/image?repo=Xylos-Labs/xylos-llm-apps)](https://github.com/Xylos-Labs/xylos-llm-apps/graphs/contributors)
+
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
