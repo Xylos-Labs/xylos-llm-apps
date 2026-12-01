@@ -22,9 +22,8 @@ with a strict quality bar that fixes its weak spots:
   so installs do not drift and break.
 - **One app per idea**: no duplicates. If two apps do the same thing, the
   better one stays and the other goes.
-- **Registry never goes out of sync**: the table below is generated from
-  `apps.json`, and a test fails CI if a folder is listed but missing, or
-  present but unlisted.
+- **Registry checked in CI**: the table below and the app folders are
+  checked against `apps.json`, the source of truth for the registry.
 
 ## Apps
 
@@ -58,7 +57,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-The suite validates `apps.json` against the folders on disk, checks that
+The suite validates `apps.json` against the table above and the folders on disk, checks that
 requirements are pinned, and runs every app's smoke test. No Ollama
 server is needed.
 
