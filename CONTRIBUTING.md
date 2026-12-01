@@ -50,6 +50,7 @@ python -m pytest -q
 ## Pull requests
 
 - One focused change per PR.
+- Add an entry under Unreleased in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
 - Run `python -m pytest -q` before opening a PR and make sure it passes.
 - Describe what the app does, which model it needs, and confirm you ran
   it end to end with Ollama.
