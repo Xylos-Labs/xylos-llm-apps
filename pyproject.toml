@@ -16,8 +16,12 @@ include = ["xylos_llm*"]
 dev = [
     "pytest==8.3.4",
     "streamlit==1.40.0",
+    "ruff==0.17.6",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "apps"]
 pythonpath = ["."]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
