@@ -16,6 +16,7 @@ from xylos_llm.client import OllamaClient, get_model
 DEFAULT_MODEL = "llama3.2"
 MAX_CHARS = 8000
 MODES = ("short", "bullets")
+LENGTHS = ("short", "medium", "long")
 
 
 def truncate_text(text, max_chars=MAX_CHARS):
@@ -26,19 +27,29 @@ def truncate_text(text, max_chars=MAX_CHARS):
     return text[:max_chars] + "\n[... truncated ...]"
 
 
-def build_prompt(text, mode):
+def build_prompt(text, mode, length="medium"):
     """Build the summary prompt (pure function)."""
     if mode not in MODES:
         raise ValueError("mode must be one of: " + ", ".join(MODES))
+    if length not in LENGTHS:
+        raise ValueError("length must be one of: " + ", ".join(LENGTHS))
+
+    length_hint = {
+        "short": "Keep it very brief.",
+        "medium": "Use a moderate length.",
+        "long": "Provide a more detailed summary.",
+    }[length]
+
     if mode == "bullets":
         instruction = (
-            "Summarize the text below as 5-8 bullet points, each starting "
-            "with '- '. Cover only the key points."
+            f"Summarize the text below as 5-8 bullet points, each starting "
+            f"with '- '. Cover only the key points. {length_hint}"
         )
     else:
+        sentence_range = {"short": "1-2", "medium": "3-5", "long": "6-8"}[length]
         instruction = (
-            "Summarize the text below in one short paragraph of 3-5 "
-            "sentences. Keep only the key points."
+            f"Summarize the text below in one paragraph of {sentence_range} "
+            f"sentences. Keep only the key points. {length_hint}"
         )
     return instruction + "\n\nText:\n" + text + "\n\nSummary:"
 
@@ -46,9 +57,9 @@ def build_prompt(text, mode):
 def smoke_check():
     """Runs without an Ollama server; checks prompt and truncation."""
     text = "The quick brown fox jumps over the lazy dog. " * 50
-    short = build_prompt(truncate_text(text), "short")
-    assert "short paragraph" in short
-    bullets = build_prompt(truncate_text(text), "bullets")
+    short = build_prompt(truncate_text(text), "short", "short")
+    assert "short paragraph" in short or "1-2" in short
+    bullets = build_prompt(truncate_text(text), "bullets", "medium")
     assert "bullet points" in bullets
     long_text = "x" * (MAX_CHARS + 100)
     truncated = truncate_text(long_text)
@@ -60,6 +71,12 @@ def smoke_check():
         pass
     else:
         raise AssertionError("bad mode should raise ValueError")
+    try:
+        build_prompt(text, "short", "wrong-length")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("bad length should raise ValueError")
     assert get_model()
     return True
 
@@ -77,7 +94,12 @@ def main():
             "model with `ollama pull llama3.2`."
         )
 
-    mode = st.radio("Mode", ["short", "bullets"], horizontal=True)
+    col1, col2 = st.columns(2)
+    with col1:
+        mode = st.radio("Mode", ["short", "bullets"], horizontal=True)
+    with col2:
+        length = st.selectbox("Length", ["short", "medium", "long"], index=1)
+
     text = st.text_area("Paste text to summarize", height=250)
 
     if st.button("Summarize") and text.strip():
@@ -88,7 +110,9 @@ def main():
                     [
                         {
                             "role": "user",
-                            "content": build_prompt(truncate_text(text), mode),
+                            "content": build_prompt(
+                                truncate_text(text), mode, length
+                            ),
                         }
                     ],
                 )
