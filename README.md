@@ -50,6 +50,14 @@ streamlit run app.py
 Each app also accepts `OLLAMA_BASE_URL` and `OLLAMA_MODEL` (see its
 `.env.example`) if your Ollama server runs somewhere else.
 
+## Theme
+
+A shared dark theme is provided via `.streamlit/config.toml` at the repo root.
+Run Streamlit from the repository root (or set `STREAMLIT_CONFIG`) to use it.
+
+To switch back to the light theme, delete or rename `.streamlit/config.toml`
+or override the theme in your local Streamlit settings.
+
 ## Run the tests
 
 ```bash
