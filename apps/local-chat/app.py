@@ -25,8 +25,17 @@ def build_messages(history, user_text):
     return messages
 
 
+def format_history_markdown(history):
+    """Format the conversation in order without changing its messages."""
+    headings = {"user": "User", "assistant": "Assistant"}
+    sections = ["# Local Chat"]
+    for message in history:
+        sections.append(f"## {headings[message['role']]}\n\n{message['content']}")
+    return "\n\n".join(sections) + "\n"
+
+
 def smoke_check():
-    """Runs without an Ollama server; checks pure message building."""
+    """Runs without an Ollama server; checks message building and export."""
     msgs = build_messages(
         [
             {"role": "user", "content": "hello"},
@@ -37,6 +46,9 @@ def smoke_check():
     assert len(msgs) == 3
     assert msgs[0] == {"role": "user", "content": "hello"}
     assert msgs[-1] == {"role": "user", "content": "how are you?"}
+    assert format_history_markdown(msgs[:2]) == (
+        "# Local Chat\n\n## User\n\nhello\n\n## Assistant\n\nhi there\n"
+    )
     assert get_model(), "default model must be set"
     return True
 
@@ -62,6 +74,15 @@ def main():
             "model with `ollama pull llama3.2`."
         )
 
+    @st.fragment
+    def download_history(history):
+        st.download_button(
+            "Download chat as Markdown",
+            data=format_history_markdown(history),
+            file_name="local-chat.md",
+            mime="text/markdown",
+        )
+
     if "history" not in st.session_state:
         st.session_state.history = []
 
@@ -84,6 +105,9 @@ def main():
                     reply = "Could not reach Ollama: " + str(exc)
             st.markdown(reply)
         st.session_state.history.append({"role": "assistant", "content": reply})
+
+    if len(st.session_state.history) >= 2:
+        download_history(st.session_state.history)
 
 
 if __name__ == "__main__":
