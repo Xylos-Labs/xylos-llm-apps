@@ -11,6 +11,13 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Export a chat
+
+After sending a message and receiving a reply, select **Download chat as
+Markdown** to save the current conversation as `local-chat.md`. The file
+contains the user and assistant messages in order. Download before
+reloading the page if you want to keep a copy.
+
 ## Config
 
 Copy `.env.example` to `.env` and edit it if your Ollama server runs
