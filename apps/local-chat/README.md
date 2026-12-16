@@ -11,6 +11,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+If the selected model is not pulled yet, the app shows a "Pull model"
+button that runs `ollama pull <model>` and reports success or the error.
+
 ## Config
 
 Copy `.env.example` to `.env` and edit it if your Ollama server runs

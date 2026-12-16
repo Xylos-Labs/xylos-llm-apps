@@ -12,6 +12,7 @@ sys.path.insert(
 )
 
 from xylos_llm.client import OllamaClient, get_model
+from xylos_llm.pull import model_is_installed, pull_model
 
 DEFAULT_MODEL = "llama3.2"
 
@@ -61,6 +62,16 @@ def main():
             "Ollama is not running. Start it with `ollama serve` and pull a "
             "model with `ollama pull llama3.2`."
         )
+    elif not model_is_installed(model, models):
+        st.warning(f"Model `{model}` is not pulled yet.")
+        if st.button("Pull model"):
+            with st.spinner(f"Pulling {model}..."):
+                ok, message = pull_model(model)
+            if ok:
+                st.success(message)
+                st.rerun()
+            else:
+                st.error(message)
 
     if "history" not in st.session_state:
         st.session_state.history = []
